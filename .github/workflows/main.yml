@@ -10,14 +10,14 @@ on:
 
 jobs:
   build:
-    name: Build APK
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v4
 
-      - name: Instalar Java
+      - name: Configurar Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -33,12 +33,21 @@ jobs:
         with:
           gradle-version: '8.9'
 
-            - name: Compilar aplicativo
-        run: gradle -p app assembleDebug
-      
+      - name: Conferir arquivos do projeto
+        run: |
+          echo "Arquivos na raiz:"
+          ls -la
+          echo "Conferindo módulo Android:"
+          test -f app/build.gradle
+          test -f app/src/main/AndroidManifest.xml
+          test -f app/src/main/java/com/fredetendo/ultimatecloudpc/MainActivity.java
+
+      - name: Compilar aplicativo
+        run: gradle :app:assembleDebug
 
       - name: Publicar APK
         uses: actions/upload-artifact@v4
         with:
-          name: Fredetendo-Ultimate-Cloud-PC-APK
+          name: Fredetendo-Ultimate-Cloud-PC
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
