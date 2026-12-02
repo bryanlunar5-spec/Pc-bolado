@@ -10,43 +10,41 @@ on:
 
 jobs:
   build:
-    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar projeto
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configurar Java 17
+      - name: Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Configurar Android SDK
+      - name: Android SDK
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
-      - name: Configurar Gradle
+      - name: Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Diagnosticar arquivos
+      - name: Verificar estrutura
         run: |
-          echo "=== ARQUIVOS DO PROJETO ==="
-          find . -maxdepth 7 -type f | sort
-          echo "=== VERIFICAR MODULO ==="
-          test -f settings.gradle
+          echo "ARQUIVOS DO PROJETO"
+          find app -type f
           test -f app/build.gradle
           test -f app/src/main/AndroidManifest.xml
           test -f app/src/main/java/com/fredetendo/ultimatecloudpc/MainActivity.java
+          test -f app/src/main/res/values/styles.xml
 
-      - name: Compilar aplicativo
+      - name: Compilar APK
         run: gradle :app:assembleDebug
 
-      - name: Publicar APK
+      - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
           name: Fredetendo-Ultimate-Cloud-PC
