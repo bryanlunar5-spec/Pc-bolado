@@ -33,11 +33,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Conferir arquivos do projeto
+      - name: Diagnosticar arquivos
         run: |
-          echo "Arquivos na raiz:"
-          ls -la
-          echo "Conferindo módulo Android:"
+          echo "=== ARQUIVOS DO PROJETO ==="
+          find . -maxdepth 7 -type f | sort
+          echo "=== VERIFICAR MODULO ==="
+          test -f settings.gradle
           test -f app/build.gradle
           test -f app/src/main/AndroidManifest.xml
           test -f app/src/main/java/com/fredetendo/ultimatecloudpc/MainActivity.java
